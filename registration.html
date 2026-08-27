@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Admission Form</title>
+
+  <style>
+    /* ---------- Reset & Base ---------- */
+    * {
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: linear-gradient(135deg, #1d2671, #c33764);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ---------- Navbar ---------- */
+    nav {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      padding: 15px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav img {
+      height: 60px;
+      width: 130px;
+    }
+
+    .nav-links ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    .nav-links ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 17px;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links ul li a:hover {
+      color: #ffcccb;
+    }
+
+    /* ---------- Form Container ---------- */
+    .container {
+      background: #fff;
+      width: 100%;
+      max-width: 600px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      padding: 40px 40px;
+      margin-top: 140px;
+      margin-bottom: 60px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 25px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      font-weight: 600;
+      color: #333;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 15px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #1d2671;
+      box-shadow: 0 0 5px rgba(29,38,113,0.4);
+    }
+
+    .gender-group {
+      display: flex;
+      gap: 20px;
+      margin-top: 5px;
+    }
+
+    .gender-group label {
+      font-weight: normal;
+    }
+
+    button {
+      width: 100%;
+      background: linear-gradient(to right, #1d2671, #c33764);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      border: none;
+      border-radius: 6px;
+      padding: 12px;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      transform: scale(1.02);
+      background: linear-gradient(to right, #c33764, #1d2671);
+    }
+
+    .success {
+      text-align: center;
+      color: green;
+      font-weight: 600;
+      margin-top: 15px;
+      display: none;
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      background-color: #111;
+      color: #ccc;
+      font-size: 14px;
+      padding: 15px 0;
+      text-align: center;
+      width: 100%;
+    }
+
+    footer a {
+      color: #ff758c;
+      text-decoration: none;
+      margin-left: 5px;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links ul {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      nav {
+        flex-direction: column;
+      }
+
+      .container {
+        margin-top: 180px;
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ---------- Navigation Bar ---------- -->
+  <nav>
+    <a href="#"><img src="Images/logo.png" alt="College Logo"></a>
+    <div class="nav-links">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="registration.html">Registration</a></li>
+        <li><a href="#">Courses</a></li>
+        <li><a href="#">Login</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ---------- Form Section ---------- -->
+  <div class="container">
+    <h1>College Admission Form</h1>
+    <form id="admissionForm">
+      <div class="form-group">
+        <label>First Name</label>
+        <input type="text" id="firstName" required>
+      </div>
+
+      <div class="form-group">
+        <label>Last Name</label>
+        <input type="text" id="lastName" required>
+      </div>
+
+      <div class="form-group">
+        <label>Date of Birth</label>
+        <input type="date" id="dob" required>
+      </div>
+
+      <div class="form-group">
+        <label>Gender</label>
+        <div class="gender-group">
+          <label><input type="radio" name="gender" value="Male" required> Male</label>
+          <label><input type="radio" name="gender" value="Female"> Female</label>
+          <label><input type="radio" name="gender" value="Other"> Other</label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="email" required>
+      </div>
+
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" id="phone" pattern="[0-9]{10}" placeholder="10-digit number" required>
+      </div>
+
+      <div class="form-group">
+        <label>Address</label>
+        <textarea id="address" rows="3" required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Course Applying For</label>
+        <select id="course" required>
+          <option value="">-- Select Course --</option>
+          <option>B.Tech (CSE)</option>
+          <option>B.Tech (ECE)</option>
+          <option>B.Tech (ME)</option>
+          <option>BCA</option>
+          <option>MBA</option>
+          <option>MCA</option>
+        </select>
+      </div>
+
+      <!-- Password and Confirm Password -->
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Enter Password" required>
+      </div>
+
+      <div class="form-group">
+        <label>Confirm Password</label>
+        <input type="password" id="confirmPassword" placeholder="Re-enter Password" required>
+      </div>
+
+      <div class="form-group">
+        <label>Upload Photo</label>
+        <input type="file" id="photo" accept="image/*" required>
+      </div>
+
+      <button type="submit">Submit Application</button>
+      <p class="success" id="successMessage">✅ Form submitted successfully!</p>
+    </form>
+  </div>
+
+  <!-- ---------- Footer ---------- -->
+  <footer>
+    <p>© 2025 ABC College | Designed by <a href="#">Asif Raja</a></p>
+  </footer>
+
+  <!-- ---------- JavaScript Validation ---------- -->
+  <script>
+    document.getElementById("admissionForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      // Collect values
+      const firstName = document.getElementById("firstName").value.trim();
+      const lastName = document.getElementById("lastName").value.trim();
+      const dob = document.getElementById("dob").value;
+      const gender = document.querySelector('input[name="gender"]:checked');
+      const email = document.getElementById("email").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const address = document.getElementById("address").value.trim();
+      const course = document.getElementById("course").value;
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+      const photo = document.getElementById("photo").value;
+
+      // Fig 1.1: All fields are required
+      if (!firstName || !lastName || !dob || !gender || !email || !phone || !address || !course || !password || !confirmPassword || !photo) {
+        alert("⚠️ All fields are required!");
+        return;
+      }
+
+      // Fig 1.2: Password length
+      if (password.length < 8) {
+        alert("❌ Password must be at least 8 characters long.");
+        return;
+      }
+
+      // Fig 1.3: Email pattern
+      const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if (!emailPattern.test(email)) {
+        alert("❌ Please enter a valid email address (e.g., user@example.com)");
+        return;
+      }
+
+      // Fig 1.4: Password pattern (must contain uppercase, lowercase, number, and special character)
+      const passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/;
+      if (!passwordPattern.test(password)) {
+        alert("❌ Password must include uppercase, lowercase, number, and special character.");
+        return;
+      }
+
+      // Confirm password match
+      if (password !== confirmPassword) {
+        alert("❌ Passwords do not match. Please re-enter.");
+        return;
+      }
+
+      // Fig 1.5: Phone number pattern
+      if (!/^[0-9]{10}$/.test(phone)) {
+        alert("❌ Phone number must be exactly 10 digits.");
+        return;
+      }
+
+      // Success
+      document.getElementById("successMessage").style.display = "block";
+      alert("✅ Form submitted successfully!");
+      this.reset();
+
+      setTimeout(() => {
+        document.getElementById("successMessage").style.display = "none";
+      }, 4000);
+    });
+  </script>
+
+</body>
+</html>
